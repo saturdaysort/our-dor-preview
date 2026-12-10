@@ -1,0 +1,165 @@
+/* Our Dor design tokens v0.4.0
+   Source direction: Product and design brief (December 2026)
+   Inspiration: private files in design-system/inspiration/
+   This file is framework-neutral and safe to port into the Capacitor app. */
+
+:root {
+  color-scheme: light;
+
+  /* Brand palette from the source brief */
+  --od-color-navy-900: #14283f;
+  --od-color-cream-50: #f7f3ea;
+  --od-color-taupe-300: #d1c3b4;
+  --od-color-blue-600: #315db0;
+  --od-color-gold-400: #e5c16b;
+  --od-color-white: #ffffff;
+
+  /* Our Dor functional extensions */
+  --od-color-gold-700: #8a5a13;
+  --od-color-taupe-700: #75685c;
+  --od-color-archive-700: #9f2d2d;
+  --od-color-ink-muted: #5a5148;
+
+  /* Exploratory illustration accents from the private inspiration studies */
+  --od-inspo-peach: #ffe7cb;
+  --od-inspo-sage: #b2bfa1;
+  --od-inspo-terracotta: #ba795d;
+  --od-inspo-forest: #3b553d;
+  --od-inspo-blush: #fcc2b4;
+  --od-inspo-indigo: #4e597f;
+
+  /* Semantic color aliases */
+  --od-surface-page: var(--od-color-cream-50);
+  --od-surface-card: var(--od-color-white);
+  --od-surface-secondary: var(--od-color-taupe-300);
+  --od-text-primary: var(--od-color-navy-900);
+  --od-text-muted: var(--od-color-ink-muted);
+  --od-text-gold: var(--od-color-gold-700);
+  --od-text-on-dark: var(--od-color-cream-50);
+  --od-text-on-accent: var(--od-color-navy-900);
+  --od-link: var(--od-color-blue-600);
+  --od-accent: var(--od-color-gold-400);
+  --od-border: var(--od-color-taupe-700);
+  --od-border-decorative: var(--od-color-taupe-300);
+  --od-focus: var(--od-color-blue-600);
+  --od-dispute: var(--od-color-archive-700);
+
+  /* Component-level theme aliases */
+  --od-brand-period: var(--od-color-blue-600);
+  --od-button-primary-bg: var(--od-color-navy-900);
+  --od-button-primary-text: var(--od-color-white);
+  --od-button-primary-hover: #203b58;
+  --od-button-secondary-border: var(--od-color-navy-900);
+  --od-button-secondary-text: var(--od-color-navy-900);
+  --od-button-secondary-hover: var(--od-color-white);
+  --od-badge-bg: var(--od-color-white);
+  --od-badge-border: var(--od-color-navy-900);
+  --od-badge-text: var(--od-color-navy-900);
+  --od-badge-memory-bg: var(--od-color-cream-50);
+  --od-input-bg: var(--od-color-white);
+  --od-input-hover-border: var(--od-color-navy-900);
+  --od-nav-active-bg: var(--od-color-navy-900);
+  --od-nav-active-text: var(--od-color-white);
+  --od-skip-bg: var(--od-color-navy-900);
+  --od-skip-text: var(--od-color-white);
+
+  /* Typography */
+  --od-font-display: "Source Serif 4", Georgia, serif;
+  --od-font-body: "Manrope", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --od-text-body-small: 1rem;
+  --od-text-body: 1.125rem;
+  --od-text-heading-3: 1.375rem;
+  --od-text-heading-2: 1.75rem;
+  --od-text-heading-1: 2.25rem;
+  --od-text-display: clamp(2.5rem, 7vw, 4.75rem);
+  --od-leading-tight: 1.12;
+  --od-leading-body: 1.6;
+  --od-weight-regular: 400;
+  --od-weight-medium: 500;
+  --od-weight-semibold: 600;
+  --od-weight-bold: 700;
+
+  /* Spacing: 4px base, with the brief's 12px rhythm represented by space-3 */
+  --od-space-1: 0.25rem;
+  --od-space-2: 0.5rem;
+  --od-space-3: 0.75rem;
+  --od-space-4: 1rem;
+  --od-space-6: 1.5rem;
+  --od-space-8: 2rem;
+  --od-space-12: 3rem;
+  --od-space-16: 4rem;
+
+  /* Shape and elevation */
+  --od-radius-small: 0.5rem;
+  --od-radius-medium: 0.75rem;
+  --od-radius-large: 1rem;
+  --od-radius-xlarge: 1.5rem;
+  --od-radius-pill: 999px;
+  --od-shadow-card: 0 0.25rem 0.75rem #14283f0d;
+  --od-shadow-raised: 0 1rem 2.5rem #14283f26;
+
+  /* Accessible interaction sizes */
+  --od-touch-target: 3rem;
+  --od-button-height: 3.5rem;
+  --od-focus-width: 3px;
+
+  /* Layout */
+  --od-content-width: 76rem;
+  --od-reading-width: 46rem;
+
+  /* Motion */
+  --od-duration-fast: 140ms;
+  --od-duration-normal: 220ms;
+  --od-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --od-surface-page: #0e1826;
+  --od-surface-card: #172538;
+  --od-surface-secondary: #26364a;
+  --od-text-primary: #f7f3ea;
+  --od-text-muted: #d1c3b4;
+  --od-text-gold: #e5c16b;
+  --od-text-on-dark: #f7f3ea;
+  --od-text-on-accent: #14283f;
+  --od-link: #a9c4ff;
+  --od-accent: #e5c16b;
+  --od-border: #a89a8b;
+  --od-border-decorative: #3b4a5e;
+  --od-focus: #a9c4ff;
+  --od-dispute: #ff9b9b;
+
+  --od-brand-period: #a9c4ff;
+  --od-button-primary-bg: #f7f3ea;
+  --od-button-primary-text: #14283f;
+  --od-button-primary-hover: #e5c16b;
+  --od-button-secondary-border: #f7f3ea;
+  --od-button-secondary-text: #f7f3ea;
+  --od-button-secondary-hover: #26364a;
+  --od-badge-bg: #172538;
+  --od-badge-border: #a89a8b;
+  --od-badge-text: #f7f3ea;
+  --od-badge-memory-bg: #26364a;
+  --od-input-bg: #101d2d;
+  --od-input-hover-border: #f7f3ea;
+  --od-nav-active-bg: #f7f3ea;
+  --od-nav-active-text: #14283f;
+  --od-skip-bg: #f7f3ea;
+  --od-skip-text: #14283f;
+
+  --od-shadow-card: 0 0.25rem 0.75rem #00000033;
+  --od-shadow-raised: 0 1rem 2.5rem #00000055;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

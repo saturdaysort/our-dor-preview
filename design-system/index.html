@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Our Dor design-system foundation: tokens, accessible components, and provenance patterns.">
+  <title>Our Dor — Design-system foundation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <script src="theme.js"></script>
+  <script src="navigation.js"></script>
+  <style>
+    .ds-hero {
+      display: grid;
+      gap: var(--od-space-4);
+      padding-block: var(--od-space-8) var(--od-space-12);
+    }
+
+    .ds-hero h1 {
+      max-width: 18ch;
+      margin-block-end: 0;
+      font-size: var(--od-text-display);
+      letter-spacing: -0.035em;
+    }
+
+    .ds-hero__lede {
+      max-width: 45rem;
+      margin-block-end: 0;
+      color: var(--od-text-muted);
+      font-size: 1.25rem;
+    }
+
+    .ds-section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--od-space-2);
+      padding-block: var(--od-space-3);
+      border-block: 1px solid var(--od-border-decorative);
+    }
+
+    .ds-section-nav a {
+      min-height: var(--od-touch-target);
+      display: inline-flex;
+      align-items: center;
+      padding-inline: var(--od-space-3);
+      border-radius: var(--od-radius-medium);
+      color: var(--od-text-primary);
+      font-size: var(--od-text-body-small);
+      font-weight: var(--od-weight-semibold);
+    }
+
+    .ds-token-grid {
+      display: grid;
+      gap: var(--od-space-6);
+    }
+
+    .ds-panel {
+      min-width: 0;
+      padding: var(--od-space-6);
+      border: 1px solid var(--od-border-decorative);
+      border-radius: var(--od-radius-large);
+      background: var(--od-surface-card);
+    }
+
+    .ds-panel h3 {
+      margin-block-end: var(--od-space-4);
+    }
+
+    .ds-accent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--od-space-3);
+      margin-block-start: var(--od-space-4);
+    }
+
+    .ds-accent-chip {
+      min-height: var(--od-touch-target);
+      display: flex;
+      align-items: center;
+      gap: var(--od-space-3);
+      padding: var(--od-space-3);
+      border: 1px solid var(--od-border-decorative);
+      border-radius: var(--od-radius-medium);
+      background: var(--od-surface-page);
+    }
+
+    .ds-accent-chip__swatch {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: 0 0 auto;
+      border: 1px solid #14283f26;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .ds-accent-chip span:last-child {
+      color: var(--od-text-muted);
+      font-size: 1rem;
+    }
+
+    .ds-type-sample {
+      padding-block: var(--od-space-4);
+      border-block-end: 1px solid var(--od-border-decorative);
+    }
+
+    .ds-type-sample:last-child {
+      border-block-end: 0;
+    }
+
+    .ds-type-sample p {
+      margin-block-end: var(--od-space-1);
+    }
+
+    .ds-type-sample span {
+      color: var(--od-text-muted);
+      font-family: var(--od-font-body);
+      font-size: 1rem;
+    }
+
+    .ds-space-row {
+      display: grid;
+      grid-template-columns: 5rem minmax(0, 1fr);
+      gap: var(--od-space-3);
+      align-items: center;
+      padding-block: var(--od-space-2);
+      font-size: var(--od-text-body-small);
+    }
+
+    .ds-space-row span:last-child {
+      width: var(--space);
+      height: 1.25rem;
+      border-radius: var(--od-radius-small);
+      background: var(--od-color-blue-600);
+    }
+
+    .ds-radius-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--od-space-3);
+    }
+
+    .ds-radius-sample {
+      width: 5rem;
+      height: 5rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--od-border);
+      background: var(--od-surface-secondary);
+      font-size: 1rem;
+      font-weight: var(--od-weight-bold);
+    }
+
+    .ds-component {
+      display: grid;
+      gap: var(--od-space-4);
+      align-content: start;
+    }
+
+    .ds-component__preview {
+      min-height: 8rem;
+      display: grid;
+      gap: var(--od-space-4);
+      align-content: center;
+      justify-items: start;
+      padding: var(--od-space-6);
+      border: 1px solid var(--od-border-decorative);
+      border-radius: var(--od-radius-large);
+      background: var(--od-surface-page);
+    }
+
+    .ds-component__preview--stack {
+      justify-items: stretch;
+    }
+
+    .ds-component h3,
+    .ds-component p {
+      margin-block-end: 0;
+    }
+
+    .ds-component > p {
+      color: var(--od-text-muted);
+    }
+
+    .ds-specimen-label {
+      margin: 0;
+      color: var(--od-text-muted);
+      font-size: 1rem;
+      font-weight: var(--od-weight-bold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ds-contrast {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--od-text-body-small);
+    }
+
+    .ds-contrast th,
+    .ds-contrast td {
+      padding: var(--od-space-3);
+      border-block-start: 1px solid var(--od-border-decorative);
+      text-align: start;
+    }
+
+    .ds-contrast th {
+      color: var(--od-text-muted);
+    }
+
+    .ds-contrast td:last-child,
+    .ds-contrast th:last-child {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ds-file-list {
+      display: grid;
+      gap: var(--od-space-3);
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-file-list li {
+      display: grid;
+      gap: var(--od-space-1);
+      padding-block: var(--od-space-3);
+      border-block-start: 1px solid var(--od-border-decorative);
+    }
+
+    .ds-file-list code {
+      color: var(--od-link);
+      font-weight: var(--od-weight-bold);
+      overflow-wrap: anywhere;
+    }
+
+    .ds-file-list span {
+      color: var(--od-text-muted);
+    }
+
+    .ds-callout {
+      padding: var(--od-space-6);
+      border-inline-start: 5px solid var(--od-color-gold-400);
+      border-radius: 0 var(--od-radius-large) var(--od-radius-large) 0;
+      background: var(--od-surface-card);
+    }
+
+    .ds-callout p:last-child {
+      margin-block-end: 0;
+    }
+
+    @media (min-width: 48rem) {
+      .ds-token-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ds-accent-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .ds-token-grid--wide {
+        grid-template-columns: minmax(0, 1.3fr) minmax(17rem, 0.7fr);
+      }
+
+      .ds-component-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 38rem) {
+      .ds-accent-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ds-accent-chip {
+        min-width: 0;
+      }
+
+      .ds-accent-chip span:last-child {
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="od-skip-link" href="#main">Skip to design foundation</a>
+
+  <header class="od-topbar od-shell">
+    <a class="od-brand" href="../index.html" aria-label="Our Dor home"><span class="od-brand__mark" lang="he" dir="rtl" aria-hidden="true">דור</span><span>Our Dor<span class="od-brand__period" aria-hidden="true">.</span></span></a>
+    <nav class="od-topbar__nav" id="site-navigation" aria-label="Site navigation" data-open="false">
+      <a href="mood-board.html">Mood board</a>
+      <a href="index.html" aria-current="page">Foundation</a>
+      <button class="od-theme-toggle od-theme-toggle--mobile" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
+    </nav>
+    <div class="od-topbar__actions">
+      <button class="od-theme-toggle od-theme-toggle--desktop" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
+      <button class="od-nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ds-hero od-shell" aria-labelledby="foundation-title">
+      <p class="od-eyebrow">Our Dor · Foundation v0.4 · December 2026</p>
+      <h1 id="foundation-title">Design that holds the story.</h1>
+      <p class="ds-hero__lede">A framework-neutral foundation for an accessible family archive. It translates the supplied product and design brief’s visual direction and private inspiration studies into Our Dor tokens and components. Feature scope remains subject to the project decision log.</p>
+      <div class="od-cluster">
+        <span class="od-badge">Initial direction</span>
+        <span class="od-badge od-badge--memory">Framework-neutral</span>
+        <span class="od-badge od-badge--accent">WCAG-minded</span>
+        <span class="od-badge">Light + dark study</span>
+      </div>
+    </section>
+
+    <nav class="ds-section-nav od-shell" aria-label="Foundation sections">
+      <a href="#tokens">Tokens</a>
+      <a href="#components">Components</a>
+      <a href="#accessibility">Accessibility</a>
+      <a href="#implementation">Implementation</a>
+    </nav>
+
+    <section class="od-section" id="tokens" aria-labelledby="tokens-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">01 · Design tokens</p>
+          <h2 id="tokens-title">A small vocabulary with clear jobs</h2>
+          <p>Six source colors come directly from the brief. Our Dor adds only the functional colors needed for accessible borders, secondary text, and the Red Thread.</p>
+        </div>
+
+        <div class="od-swatch-grid">
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #14283f"></div>
+            <figcaption class="od-swatch__meta"><strong>Navy 900</strong><span>#14283F · primary</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #f7f3ea"></div>
+            <figcaption class="od-swatch__meta"><strong>Cream 50</strong><span>#F7F3EA · background</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #d1c3b4"></div>
+            <figcaption class="od-swatch__meta"><strong>Taupe 300</strong><span>#D1C3B4 · secondary</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #315db0"></div>
+            <figcaption class="od-swatch__meta"><strong>Blue 600</strong><span>#315DB0 · interactive</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #e5c16b"></div>
+            <figcaption class="od-swatch__meta"><strong>Gold 400</strong><span>#E5C16B · signature</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #ffffff"></div>
+            <figcaption class="od-swatch__meta"><strong>White</strong><span>#FFFFFF · cards</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="ds-panel" style="margin-block-start: var(--od-space-6)">
+          <h3>Exploratory inspiration accents</h3>
+          <p>Private illustration references inform these original CSS studies. Use them as supporting color, not as replacements for the core brand palette.</p>
+          <div class="ds-accent-grid" aria-label="Inspiration accent tokens">
+            <div class="ds-accent-chip" style="--accent: #ffe7cb"><span class="ds-accent-chip__swatch" aria-hidden="true"></span><strong>Peach</strong><span>#FFE7CB</span></div>
+            <div class="ds-accent-chip" style="--accent: #b2bfa1"><span class="ds-accent-chip__swatch" aria-hidden="true"></span><strong>Sage</strong><span>#B2BFA1</span></div>
+            <div class="ds-accent-chip" style="--accent: #ba795d"><span class="ds-accent-chip__swatch" aria-hidden="true"></span><strong>Terracotta</strong><span>#BA795D</span></div>
+            <div class="ds-accent-chip" style="--accent: #3b553d"><span class="ds-accent-chip__swatch" aria-hidden="true"></span><strong>Forest</strong><span>#3B553D</span></div>
+            <div class="ds-accent-chip" style="--accent: #fcc2b4"><span class="ds-accent-chip__swatch" aria-hidden="true"></span><strong>Blush</strong><span>#FCC2B4</span></div>
+            <div class="ds-accent-chip" style="--accent: #4e597f"><span class="ds-accent-chip__swatch" aria-hidden="true"></span><strong>Indigo</strong><span>#4E597F</span></div>
+          </div>
+        </div>
+
+        <div class="ds-token-grid ds-token-grid--wide" style="margin-block-start: var(--od-space-6)">
+          <div class="ds-panel">
+            <h3>Functional extensions</h3>
+            <dl class="od-token-list">
+              <div><dt>Archive 700</dt><dd>#9F2D2D · disputes</dd></div>
+              <div><dt>Gold 700</dt><dd>#8A5A13 · gold text</dd></div>
+              <div><dt>Taupe 700</dt><dd>#75685C · control borders</dd></div>
+              <div><dt>Ink muted</dt><dd>#5A5148 · secondary text</dd></div>
+            </dl>
+          </div>
+          <div class="ds-panel">
+            <h3>Semantic aliases</h3>
+            <dl class="od-token-list">
+              <div><dt>Page</dt><dd>--od-surface-page</dd></div>
+              <div><dt>Text</dt><dd>--od-text-primary</dd></div>
+              <div><dt>Gold text</dt><dd>--od-text-gold</dd></div>
+              <div><dt>Focus</dt><dd>--od-focus</dd></div>
+              <div><dt>Dispute</dt><dd>--od-dispute</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="ds-token-grid" style="margin-block-start: var(--od-space-6)">
+          <div class="ds-panel">
+            <h3>Typography scale</h3>
+            <div class="ds-type-sample">
+              <p style="font-family: var(--od-font-display); font-size: var(--od-text-heading-1)">A life, in context.</p>
+              <span>Source Serif 4 · heading 1 · 36px base</span>
+            </div>
+            <div class="ds-type-sample">
+              <p style="font-family: var(--od-font-display); font-size: var(--od-text-heading-2)">Stories about this person</p>
+              <span>Source Serif 4 · heading 2 · 28px base</span>
+            </div>
+            <div class="ds-type-sample">
+              <p>Every claim keeps its source and its history.</p>
+              <span>Manrope · body · 18px base / 1.6 line height</span>
+            </div>
+            <div class="ds-type-sample">
+              <p lang="he" dir="rtl" style="font-family: var(--od-font-body); font-size: var(--od-text-heading-2); unicode-bidi: isolate">דור</p>
+              <span>Hebrew · right-to-left text and system font fallback; isolate mixed-direction names in metadata</span>
+            </div>
+            <div class="ds-type-sample">
+              <p style="font-size: var(--od-text-body-small); font-weight: var(--od-weight-semibold)">Recorded by the storyteller · 12 minutes</p>
+              <span>Manrope · interface small · 16px minimum</span>
+            </div>
+          </div>
+
+          <div class="ds-panel">
+            <h3>Spacing, shape, and touch</h3>
+            <div aria-label="Spacing scale">
+              <div class="ds-space-row"><span>Space 2 · 8</span><span style="--space: var(--od-space-2)"></span></div>
+              <div class="ds-space-row"><span>Space 3 · 12</span><span style="--space: var(--od-space-3)"></span></div>
+              <div class="ds-space-row"><span>Space 4 · 16</span><span style="--space: var(--od-space-4)"></span></div>
+              <div class="ds-space-row"><span>Space 6 · 24</span><span style="--space: var(--od-space-6)"></span></div>
+              <div class="ds-space-row"><span>Space 8 · 32</span><span style="--space: var(--od-space-8)"></span></div>
+            </div>
+            <div class="ds-radius-row" style="margin-block-start: var(--od-space-6)" aria-label="Corner radius scale">
+              <span class="ds-radius-sample" style="border-radius: var(--od-radius-small)">8</span>
+              <span class="ds-radius-sample" style="border-radius: var(--od-radius-medium)">12</span>
+              <span class="ds-radius-sample" style="border-radius: var(--od-radius-large)">16</span>
+              <span class="ds-radius-sample" style="border-radius: var(--od-radius-xlarge)">24</span>
+            </div>
+            <dl class="od-token-list" style="margin-block-start: var(--od-space-4)">
+              <div><dt>Minimum touch target</dt><dd>48px</dd></div>
+              <div><dt>Primary button height</dt><dd>56px</dd></div>
+              <div><dt>Control border</dt><dd>2px</dd></div>
+              <div><dt>Focus ring</dt><dd>3px + offset</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="od-section" id="components" aria-labelledby="components-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">02 · Component foundation</p>
+          <h2 id="components-title">Patterns for evidence, memory, and action</h2>
+          <p>These are visual specimens, not committed product features. Names and scope should follow the current Our Dor decision log.</p>
+        </div>
+
+        <div class="od-grid ds-component-grid">
+          <article class="ds-component">
+            <h3>Actions</h3>
+            <p>Large, explicit, and readable. Icons support labels rather than replacing them.</p>
+            <div class="ds-component__preview">
+              <button class="od-button od-button--primary" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle></svg>
+                Record my answer
+              </button>
+              <div class="od-cluster">
+                <button class="od-button od-button--secondary" type="button">Write instead</button>
+                <button class="od-button od-button--quiet" type="button">Save for later</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ds-component">
+            <h3>Universal search</h3>
+            <p>A persistent label, generous input, and an explicit submit action.</p>
+            <div class="ds-component__preview ds-component__preview--stack">
+              <div class="od-search" role="search">
+                <div class="od-field">
+                  <label class="od-label" for="sample-search">Search the family archive</label>
+                  <input class="od-input" id="sample-search" name="q" type="search" placeholder="Person, place, story, or record">
+                </div>
+                <button class="od-button od-button--primary" type="button">Search</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ds-component">
+            <h3>Evidence labels</h3>
+            <p>Text and border treatments communicate status even when color cannot be distinguished.</p>
+            <div class="ds-component__preview">
+              <div class="od-cluster">
+                <span class="od-badge"><span class="od-badge__icon" aria-hidden="true">✓</span>Documented</span>
+                <span class="od-badge od-badge--memory"><span class="od-badge__icon" aria-hidden="true">❝</span>Single memory</span>
+                <span class="od-badge od-badge--disputed"><span class="od-badge__icon" aria-hidden="true">!</span>Disputed · 2 claims</span>
+                <span class="od-badge od-badge--accent">AI suggestion · review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ds-component">
+            <h3>Person summary</h3>
+            <p>Identity, relationship, and source context stay close together.</p>
+            <div class="ds-component__preview ds-component__preview--stack">
+              <article class="od-card od-card--flat">
+                <p class="ds-specimen-label">Example content</p>
+                <div class="od-person" style="margin-block-start: var(--od-space-3)">
+                  <div class="od-avatar" aria-hidden="true">RE</div>
+                  <div>
+                    <h4 class="od-person__name">Rachel Example</h4>
+                    <p class="od-person__meta">Great-aunt · 1902–1988</p>
+                    <span class="od-badge">12 sourced claims</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </article>
+
+          <article class="ds-component">
+            <h3>Claim and provenance</h3>
+            <p>A claim is a sourced statement, not a silently overwritten field.</p>
+            <div class="ds-component__preview ds-component__preview--stack">
+              <article class="od-card od-card--flat">
+                <p class="ds-specimen-label">Example claim</p>
+                <div class="od-claim">
+                  <div>
+                    <p class="od-card__eyebrow">Birthplace</p>
+                    <p class="od-claim__value">Cincinnati, Ohio</p>
+                    <div class="od-cluster" style="margin-block-start: var(--od-space-3)">
+                      <span class="od-badge"><span class="od-badge__icon" aria-hidden="true">✓</span>Documented</span>
+                      <span class="od-badge">Rigor tier 1</span>
+                    </div>
+                  </div>
+                  <p class="od-source">Source: example birth record · Original retained · Added by archive owner</p>
+                </div>
+                <div class="od-thread">
+                  <p class="od-card__eyebrow">Red Thread · example dispute</p>
+                  <p>A second account names a different birthplace. Both remain visible until reviewed.</p>
+                  <button class="od-button od-button--quiet" type="button">Compare claims</button>
+                </div>
+              </article>
+            </div>
+          </article>
+
+          <article class="ds-component">
+            <h3>Daily story prompt</h3>
+            <p>A prominent recording action with an equally clear writing alternative.</p>
+            <div class="ds-component__preview ds-component__preview--stack">
+              <article class="od-card od-prompt">
+                <p class="od-card__eyebrow">Today’s question · proposed pattern</p>
+                <p class="od-prompt__question">What do you remember about your grandparents’ home?</p>
+                <div class="od-cluster">
+                  <button class="od-button od-button--accent" type="button">Record my answer</button>
+                  <button class="od-button od-button--secondary" type="button">Write my answer</button>
+                </div>
+              </article>
+            </div>
+          </article>
+        </div>
+
+        <article class="ds-component" style="margin-block-start: var(--od-space-8)">
+          <h3>Labeled navigation</h3>
+          <p>A five-destination specimen based on the brief. Final Our Dor navigation remains a scope decision.</p>
+          <nav class="od-tabbar" aria-label="Example primary navigation">
+            <a href="#components" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10M9 20v-6h6v6"></path></svg>
+              Home
+            </a>
+            <a href="#components">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8 7.5 11 15m5-7.5L13 15M8.5 6h7"></path></svg>
+              Tree
+            </a>
+            <a href="#components">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"></path><path d="M8 9h8M8 13h5"></path></svg>
+              Activity
+            </a>
+            <a href="#components">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              History
+            </a>
+            <a href="#components">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-4.5 3-7 7-7s6.3 2.5 7 7"></path></svg>
+              Me
+            </a>
+          </nav>
+        </article>
+      </div>
+    </section>
+
+    <section class="od-section" id="accessibility" aria-labelledby="accessibility-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">03 · Accessibility baseline</p>
+          <h2 id="accessibility-title">Readable, operable, and never color-only</h2>
+          <p>Contrast values below were calculated for the initial token pairings. They do not replace testing with real content, system font sizes, assistive technology, and older adults.</p>
+        </div>
+
+        <div class="od-grid ds-component-grid">
+          <div class="ds-panel">
+            <h3>Core contrast pairs</h3>
+            <table class="ds-contrast">
+              <caption class="od-visually-hidden">Contrast ratios for Our Dor color combinations</caption>
+              <thead><tr><th scope="col">Pairing</th><th scope="col">Use</th><th scope="col">Ratio</th></tr></thead>
+              <tbody>
+                <tr><td>Navy on cream</td><td>Body text</td><td>13.50:1</td></tr>
+                <tr><td>Navy on white</td><td>Cards</td><td>14.95:1</td></tr>
+                <tr><td>Gallery blue on white</td><td>Links</td><td>6.32:1</td></tr>
+                <tr><td>Gallery blue on cream</td><td>Headline accent</td><td>5.71:1</td></tr>
+                <tr><td>Accessible gold on cream</td><td>Headline accent</td><td>5.34:1</td></tr>
+                <tr><td>Muted ink on cream</td><td>Secondary text</td><td>7.01:1</td></tr>
+                <tr><td>Navy on heritage gold</td><td>Accent actions</td><td>8.66:1</td></tr>
+                <tr><td>Archive red on white</td><td>Disputes</td><td>7.27:1</td></tr>
+                <tr><td>Cream on dark page</td><td>Dark body text</td><td>16.11:1</td></tr>
+                <tr><td>Light blue on dark page</td><td>Dark links</td><td>10.22:1</td></tr>
+                <tr><td>Heritage gold on dark page</td><td>Dark headline accent</td><td>10.34:1</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ds-panel">
+            <h3>Required behavior</h3>
+            <ul class="od-stack">
+              <li>Body text starts at 18px and scales with system settings; interface text does not drop below 16px.</li>
+              <li>Every action has at least a 48px target; primary actions are 56px high.</li>
+              <li>Keyboard focus is visible, focus order is logical, and reduced motion is respected.</li>
+              <li>Back, home, save, edit, and zoom controls are labeled and visible—not gesture-only.</li>
+              <li>Status, branch, relationship, and timeline meaning always has text, shape, or icon support.</li>
+              <li>Hebrew and mixed-direction names are isolated correctly and tested with screen readers and system font scaling.</li>
+              <li>Errors and disputes are announced appropriately and include a recovery path.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="od-section" id="implementation" aria-labelledby="implementation-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">04 · Implementation</p>
+          <h2 id="implementation-title">Start small, carry it forward</h2>
+        </div>
+        <div class="od-grid ds-component-grid">
+          <div class="ds-panel">
+            <h3>Files</h3>
+            <ul class="ds-file-list">
+              <li><code>mood-board.html</code><span>Visual direction, imagery rules, voice, and accessibility intent.</span></li>
+              <li><code>index.html</code><span>Living token and component reference.</span></li>
+              <li><code>tokens.json</code><span>Portable token source for a future app pipeline.</span></li>
+              <li><code>tokens.css</code><span>CSS custom properties and reduced-motion baseline.</span></li>
+              <li><code>components.css</code><span>Framework-neutral component and layout classes.</span></li>
+              <li><code>theme.js</code><span>Optional light/dark theme switch with local preference.</span></li>
+              <li><code>navigation.js</code><span>Centered desktop navigation and accessible mobile menu.</span></li>
+              <li><code>favicon.svg</code><span>Gallery Blue Hebrew favicon placeholder.</span></li>
+              <li><code>app-icon.svg / app-icon.png</code><span>Placeholder app-icon source and 512px PNG.</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="ds-callout">
+              <h3>Recommended next step</h3>
+              <p>Review the mood board and inspiration studies with the archive owner, select the visual direction, then map these tokens into the Capacitor proof of concept. Validate actual family photographs, long names, Hebrew text, dispute states, and system font scaling before expanding the component set.</p>
+            </div>
+            <div class="ds-callout" style="margin-block-start: var(--od-space-4)">
+              <h3>Scope guardrail</h3>
+              <p>Daily voice prompts, an AI family historian, family activity, Atlas, historical collections, and the five-item navigation are proposals from the source brief. Their appearance here is design exploration—not a phase commitment. Private inspiration images inform visual studies only; the source images are not published.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="od-footer">
+    <div class="od-shell od-cluster" style="justify-content: space-between">
+      <p>Our Dor · Design-system foundation v0.4</p>
+      <p><a href="mood-board.html">← View the mood board</a></p>
+    </div>
+  </footer>
+</body>
+</html>

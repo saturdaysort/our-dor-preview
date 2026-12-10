@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Our Dor visual mood board: Modern Museum, Family Atlas, and Living Archive.">
+  <title>Our Dor — Mood board</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <script src="theme.js"></script>
+  <script src="navigation.js"></script>
+  <style>
+    .mb-hero {
+      display: grid;
+      gap: var(--od-space-6);
+      align-items: center;
+      padding-block: var(--od-space-8) var(--od-space-12);
+    }
+
+    .mb-hero h1 {
+      max-width: 18ch;
+      margin-block-end: var(--od-space-6);
+      font-size: var(--od-text-display);
+      letter-spacing: -0.035em;
+    }
+
+    .mb-hero h1 em {
+      color: var(--od-link);
+      font-style: normal;
+    }
+
+    .mb-hero__lede {
+      max-width: 37rem;
+      margin-block-end: var(--od-space-6);
+      color: var(--od-text-muted);
+      font-size: 1.25rem;
+    }
+
+    .mb-hero__art {
+      margin: 0;
+      padding: var(--od-space-4);
+      border-radius: var(--od-radius-xlarge);
+      background: var(--od-color-navy-900);
+      box-shadow: var(--od-shadow-raised);
+    }
+
+    .mb-hero__art svg {
+      width: 100%;
+      border-radius: var(--od-radius-large);
+    }
+
+    .mb-hero__art figcaption {
+      padding: var(--od-space-4) var(--od-space-2) var(--od-space-2);
+      color: var(--od-color-cream-50);
+      font-size: var(--od-text-body-small);
+    }
+
+    .mb-principle {
+      min-height: 19rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--od-space-8);
+      padding: var(--od-space-6);
+      border: 1px solid var(--od-border-decorative);
+      border-radius: var(--od-radius-xlarge);
+      background: var(--od-surface-card);
+    }
+
+    .mb-principle--taupe {
+      background: var(--od-surface-secondary);
+    }
+
+    .mb-principle--navy {
+      border-color: var(--od-color-navy-900);
+      background: var(--od-color-navy-900);
+      color: var(--od-text-on-dark);
+    }
+
+    .mb-principle__number {
+      font-size: 1rem;
+      font-weight: var(--od-weight-bold);
+      letter-spacing: 0.14em;
+    }
+
+    .mb-principle h3 {
+      margin-block-end: var(--od-space-3);
+      font-size: 2rem;
+    }
+
+    .mb-principle p {
+      margin-block-end: 0;
+    }
+
+    .mb-principle--navy p {
+      color: var(--od-color-taupe-300);
+    }
+
+    .mb-type {
+      display: grid;
+      gap: var(--od-space-6);
+    }
+
+    .mb-type__display {
+      padding: var(--od-space-8);
+      border-radius: var(--od-radius-xlarge);
+      background: var(--od-surface-card);
+    }
+
+    .mb-type__display p:first-child {
+      margin-block-end: var(--od-space-6);
+      font-family: var(--od-font-display);
+      font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .mb-type__display p:last-child {
+      margin-block-end: 0;
+      color: var(--od-text-muted);
+    }
+
+    .mb-type__interface {
+      padding: var(--od-space-8);
+      border-radius: var(--od-radius-xlarge);
+      background: var(--od-surface-secondary);
+    }
+
+    .mb-type__sample {
+      margin-block-end: var(--od-space-4);
+      font-size: 2rem;
+      font-weight: var(--od-weight-semibold);
+      line-height: 1.3;
+    }
+
+    .mb-type__scale {
+      display: grid;
+      gap: var(--od-space-3);
+      margin-block-start: var(--od-space-6);
+    }
+
+    .mb-type__scale > div {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--od-space-4);
+      padding-block-start: var(--od-space-3);
+      border-block-start: 1px solid var(--od-border);
+      font-size: var(--od-text-body-small);
+    }
+
+    .mb-artifacts {
+      display: grid;
+      gap: var(--od-space-4);
+    }
+
+    .mb-artifact {
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--od-radius-large);
+      background: var(--od-surface-card);
+    }
+
+    .mb-artifact svg {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--od-surface-secondary);
+    }
+
+    .mb-artifact figcaption {
+      display: grid;
+      gap: var(--od-space-1);
+      padding: var(--od-space-4);
+    }
+
+    .mb-artifact figcaption span {
+      color: var(--od-text-muted);
+      font-size: 1rem;
+    }
+
+    .mb-manifesto {
+      display: grid;
+      gap: var(--od-space-8);
+      padding: clamp(var(--od-space-6), 7vw, var(--od-space-16));
+      border-radius: var(--od-radius-xlarge);
+      background: var(--od-color-navy-900);
+      color: var(--od-color-cream-50);
+    }
+
+    .mb-manifesto blockquote {
+      margin: 0;
+      font-family: var(--od-font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .mb-manifesto blockquote span {
+      color: var(--od-color-gold-400);
+    }
+
+    .mb-manifesto__notes {
+      display: grid;
+      gap: var(--od-space-4);
+      align-content: end;
+    }
+
+    .mb-manifesto__notes p {
+      margin: 0;
+      color: var(--od-color-taupe-300);
+    }
+
+    .mb-proof {
+      display: grid;
+      gap: var(--od-space-4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mb-proof li {
+      display: grid;
+      gap: var(--od-space-2);
+      padding: var(--od-space-6);
+      border: 1px solid var(--od-border-decorative);
+      border-radius: var(--od-radius-large);
+      background: var(--od-surface-card);
+    }
+
+    .mb-proof strong {
+      font-family: var(--od-font-display);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .mb-proof span {
+      color: var(--od-text-muted);
+    }
+
+    .mb-note {
+      margin-block-start: var(--od-space-6);
+      padding: var(--od-space-4) var(--od-space-6);
+      border-inline-start: 4px solid var(--od-color-blue-600);
+      background: var(--od-surface-card);
+      color: var(--od-text-muted);
+    }
+
+    .mb-studies {
+      display: grid;
+      gap: var(--od-space-4);
+    }
+
+    .mb-study {
+      overflow: hidden;
+      border: 1px solid var(--od-border-decorative);
+      border-radius: var(--od-radius-large);
+      background: var(--od-color-white);
+    }
+
+    .mb-study svg {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .mb-study__body {
+      display: grid;
+      gap: var(--od-space-2);
+      padding: var(--od-space-6);
+    }
+
+    .mb-study__body h3,
+    .mb-study__body p {
+      margin: 0;
+    }
+
+    .mb-study__body p {
+      color: var(--od-text-muted);
+    }
+
+    .mb-study__label {
+      font-size: 1rem;
+      font-weight: var(--od-weight-bold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .mb-accents {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--od-space-3);
+      margin-block-start: var(--od-space-6);
+    }
+
+    .mb-accent {
+      min-height: var(--od-touch-target);
+      display: flex;
+      align-items: center;
+      gap: var(--od-space-3);
+      padding: var(--od-space-3);
+      border: 1px solid var(--od-border-decorative);
+      border-radius: var(--od-radius-medium);
+      background: var(--od-surface-card);
+    }
+
+    .mb-accent__swatch {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: 0 0 auto;
+      border: 1px solid #14283f26;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .mb-accent span:last-child {
+      color: var(--od-text-muted);
+      font-size: 1rem;
+    }
+
+    @media (min-width: 48rem) {
+      .mb-studies {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mb-accents {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 48rem) {
+      .mb-hero {
+        grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+      }
+
+      .mb-artifacts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mb-manifesto {
+        grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.65fr);
+      }
+
+      .mb-proof {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 38rem) {
+      .mb-accents {
+        grid-template-columns: 1fr;
+      }
+
+      .mb-accent {
+        min-width: 0;
+      }
+
+      .mb-accent span:last-child {
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="od-skip-link" href="#main">Skip to mood board</a>
+
+  <header class="od-topbar od-shell">
+    <a class="od-brand" href="../index.html" aria-label="Our Dor home"><span class="od-brand__mark" lang="he" dir="rtl" aria-hidden="true">דור</span><span>Our Dor<span class="od-brand__period" aria-hidden="true">.</span></span></a>
+    <nav class="od-topbar__nav" id="site-navigation" aria-label="Site navigation" data-open="false">
+      <a href="mood-board.html" aria-current="page">Mood board</a>
+      <a href="index.html">Foundation</a>
+      <button class="od-theme-toggle od-theme-toggle--mobile" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
+    </nav>
+    <div class="od-topbar__actions">
+      <button class="od-theme-toggle od-theme-toggle--desktop" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
+      <button class="od-nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="mb-hero od-shell" aria-labelledby="hero-title">
+      <div>
+        <p class="od-eyebrow">Our Dor · Design direction 01</p>
+        <h1 id="hero-title">Every <span class="od-text-gold">generation.</span> Every <em>story.</em></h1>
+        <p class="mb-hero__lede">A contemporary family museum with the warmth of a well-kept archive: editorial, tactile, and calm enough for the memories it holds.</p>
+        <div class="od-cluster" aria-label="Design influences">
+          <span class="od-badge">Modern Museum</span>
+          <span class="od-badge od-badge--memory">Family Atlas</span>
+          <span class="od-badge od-badge--accent">Living Archive</span>
+        </div>
+      </div>
+
+      <figure class="mb-hero__art">
+        <svg viewBox="0 0 520 620" role="img" aria-labelledby="hero-art-title hero-art-desc">
+          <title id="hero-art-title">The family archive as a living tree</title>
+          <desc id="hero-art-desc">An abstract gold sun, cream relationship branches, and an archival record card inside a midnight navy architectural arch.</desc>
+          <rect width="520" height="620" rx="18" fill="#14283F"/>
+          <path d="M78 548V262C78 145 158 62 260 62s182 83 182 200v286" fill="none" stroke="#D1C3B4" stroke-opacity=".42" stroke-width="2"/>
+          <path d="M108 548V270c0-96 67-170 152-170s152 74 152 170v278" fill="none" stroke="#D1C3B4" stroke-opacity=".18"/>
+          <circle cx="260" cy="177" r="48" fill="#E5C16B"/>
+          <path d="M260 225v270m0-190-104 93m104-55 104 73m-104 30-73 92" fill="none" stroke="#F7F3EA" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#F7F3EA">
+            <circle cx="260" cy="225" r="9"/>
+            <circle cx="156" cy="413" r="9"/>
+            <circle cx="364" cy="396" r="9"/>
+            <circle cx="187" cy="515" r="9"/>
+            <circle cx="260" cy="495" r="9"/>
+          </g>
+          <g transform="translate(42 408) rotate(-7 90 75)">
+            <rect width="184" height="142" rx="10" fill="#F7F3EA"/>
+            <rect x="16" y="17" width="58" height="8" rx="4" fill="#315DB0"/>
+            <rect x="16" y="43" width="146" height="5" rx="2.5" fill="#14283F" fill-opacity=".65"/>
+            <rect x="16" y="61" width="126" height="5" rx="2.5" fill="#14283F" fill-opacity=".35"/>
+            <rect x="16" y="79" width="138" height="5" rx="2.5" fill="#14283F" fill-opacity=".35"/>
+            <rect x="16" y="108" width="70" height="15" rx="7.5" fill="#E5C16B"/>
+          </g>
+          <text x="420" y="548" fill="#D1C3B4" font-family="Manrope, sans-serif" font-size="12" letter-spacing="3" text-anchor="end">DOR · דור</text>
+        </svg>
+        <figcaption>An archive that grows through people, places, evidence, and memory.</figcaption>
+      </figure>
+    </section>
+
+    <section class="od-section" aria-labelledby="principles-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">01 · The visual idea</p>
+          <h2 id="principles-title">Three influences, one family place</h2>
+          <p>The brief’s three concepts become a single system: museum-like composition, atlas-like exploration, and archive-like care.</p>
+        </div>
+        <div class="od-grid od-grid--3">
+          <article class="mb-principle">
+            <span class="mb-principle__number">01 / MODERN MUSEUM</span>
+            <div>
+              <h3>Editorial, not ornamental</h3>
+              <p>Generous negative space, confident serif headlines, and carefully framed photographs. Let each object and story have room to be noticed.</p>
+            </div>
+          </article>
+          <article class="mb-principle mb-principle--taupe">
+            <span class="mb-principle__number">02 / FAMILY ATLAS</span>
+            <div>
+              <h3>Connections you can follow</h3>
+              <p>Branches, routes, places, and generations provide orientation. Exploration stays legible through lists, labels, paths, and visible controls.</p>
+            </div>
+          </article>
+          <article class="mb-principle mb-principle--navy">
+            <span class="mb-principle__number">03 / LIVING ARCHIVE</span>
+            <div>
+              <h3>Warmth with provenance</h3>
+              <p>Real voices and materials remain attached to their sources. Recollections, documented facts, disputes, and AI suggestions never look interchangeable.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="od-section" aria-labelledby="palette-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">02 · Color atmosphere</p>
+          <h2 id="palette-title">Ink, paper, gallery light, and a signature period</h2>
+          <p>Midnight navy anchors the experience. Museum cream replaces stark white as the page. Heritage gold is a signature accent—not a substitute for readable body text.</p>
+        </div>
+        <div class="od-swatch-grid">
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #14283f"></div>
+            <figcaption class="od-swatch__meta"><strong>Midnight navy</strong><span>#14283F · text / navigation</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #f7f3ea"></div>
+            <figcaption class="od-swatch__meta"><strong>Museum cream</strong><span>#F7F3EA · page background</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #d1c3b4"></div>
+            <figcaption class="od-swatch__meta"><strong>Warm taupe</strong><span>#D1C3B4 · secondary surfaces</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #315db0"></div>
+            <figcaption class="od-swatch__meta"><strong>Gallery blue</strong><span>#315DB0 · links / interaction</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #e5c16b"></div>
+            <figcaption class="od-swatch__meta"><strong>Heritage gold</strong><span>#E5C16B · signature accent</span></figcaption>
+          </figure>
+          <figure class="od-swatch">
+            <div class="od-swatch__color" style="--swatch: #ffffff"></div>
+            <figcaption class="od-swatch__meta"><strong>White</strong><span>#FFFFFF · cards / content</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="od-section" aria-labelledby="inspiration-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">03 · Inspiration studies</p>
+          <h2 id="inspiration-title">Print warmth. Editorial structure. Quiet detail.</h2>
+          <p>The private reference images suggest flat printed color, bold editorial pacing, and packaging-like restraint. These are original CSS and SVG interpretations; the source images stay private.</p>
+        </div>
+
+        <div class="mb-studies">
+          <article class="mb-study">
+            <svg viewBox="0 0 400 300" role="img" aria-labelledby="study-print-title study-print-desc">
+              <title id="study-print-title">Screen-printed botanical study</title>
+              <desc id="study-print-desc">An abstract arch, sun, and branch in flat sage, peach, terracotta, forest, and indigo shapes.</desc>
+              <rect width="400" height="300" fill="#FFE7CB"/>
+              <path d="M55 270V145a145 145 0 0 1 290 0v125" fill="#B2BFA1"/>
+              <circle cx="200" cy="110" r="52" fill="#BA795D"/>
+              <path d="M200 270V150" stroke="#14283F" stroke-width="8" stroke-linecap="round"/>
+              <path d="M200 205c-50-10-70-45-62-82 45 4 72 32 62 82Z" fill="#3B553D"/>
+              <path d="M200 235c45-8 70-38 72-75-43 0-72 25-72 75Z" fill="#4E597F"/>
+              <path d="M80 270h240" stroke="#14283F" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="320" cy="64" r="18" fill="#E5C16B"/>
+            </svg>
+            <div class="mb-study__body">
+              <span class="mb-study__label">01 · Screen print</span>
+              <h3>Warm, human imperfection</h3>
+              <p>Flat color, organic silhouettes, and visible rhythm. Use illustration to frame stories—not decorate records.</p>
+            </div>
+          </article>
+
+          <article class="mb-study">
+            <svg viewBox="0 0 400 300" role="img" aria-labelledby="study-editorial-title study-editorial-desc">
+              <title id="study-editorial-title">Editorial annual-report study</title>
+              <desc id="study-editorial-desc">A strong black sidebar, warm paper, oversized folio number, serif title, and terracotta editorial rules.</desc>
+              <rect width="400" height="300" fill="#F2EDDB"/>
+              <rect x="28" y="24" width="344" height="252" fill="#F7F3EA" stroke="#202522" stroke-width="2"/>
+              <rect x="28" y="24" width="90" height="252" fill="#202522"/>
+              <text x="44" y="58" fill="#F7F3EA" font-family="Manrope, sans-serif" font-size="11" letter-spacing="2">OUR DOR</text>
+              <text x="43" y="234" fill="#E5C16B" font-family="Georgia, serif" font-size="48">01</text>
+              <text x="140" y="90" fill="#202522" font-family="Georgia, serif" font-size="34">Stories</text>
+              <text x="140" y="130" fill="#202522" font-family="Georgia, serif" font-size="34">in print</text>
+              <path d="M140 154h202" stroke="#202522" stroke-width="2"/>
+              <rect x="140" y="178" width="168" height="10" fill="#BA795D"/>
+              <rect x="140" y="207" width="190" height="5" fill="#202522" fill-opacity=".65"/>
+              <rect x="140" y="225" width="142" height="5" fill="#202522" fill-opacity=".35"/>
+              <rect x="140" y="243" width="174" height="5" fill="#202522" fill-opacity=".35"/>
+            </svg>
+            <div class="mb-study__body">
+              <span class="mb-study__label">02 · Editorial grid</span>
+              <h3>Structure with a point of view</h3>
+              <p>Strong rules, confident type, and generous margins. Let indexes, folios, and asymmetry create hierarchy.</p>
+            </div>
+          </article>
+
+          <article class="mb-study">
+            <svg viewBox="0 0 400 300" role="img" aria-labelledby="study-packaging-title study-packaging-desc">
+              <title id="study-packaging-title">Quiet packaging study</title>
+              <desc id="study-packaging-desc">A minimal blush package and deep indigo vessel with a precise cream label and heritage-gold detail.</desc>
+              <rect width="400" height="300" fill="#FCC2B4"/>
+              <rect x="65" y="38" width="270" height="224" rx="5" fill="#FAE2D9"/>
+              <rect x="145" y="72" width="110" height="152" rx="8" fill="#4E597F"/>
+              <rect x="160" y="50" width="80" height="26" rx="4" fill="#202522"/>
+              <rect x="155" y="112" width="90" height="72" fill="#F7F3EA"/>
+              <text x="200" y="140" fill="#202522" font-family="Georgia, serif" font-size="22" text-anchor="middle">DOR</text>
+              <text x="200" y="163" fill="#202522" font-family="Manrope, sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">No. 01</text>
+              <rect x="179" y="199" width="42" height="5" rx="2.5" fill="#E5C16B"/>
+              <path d="M88 240h224" stroke="#202522" stroke-opacity=".35"/>
+            </svg>
+            <div class="mb-study__body">
+              <span class="mb-study__label">03 · Quiet packaging</span>
+              <h3>Restraint feels precious</h3>
+              <p>Blush fields, deep indigo, and one precise detail. Treat keepsakes and stories like objects worth caring for.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mb-accents" aria-label="Exploratory inspiration accents">
+          <div class="mb-accent" style="--accent: #ffe7cb"><span class="mb-accent__swatch" aria-hidden="true"></span><strong>Peach</strong><span>#FFE7CB</span></div>
+          <div class="mb-accent" style="--accent: #b2bfa1"><span class="mb-accent__swatch" aria-hidden="true"></span><strong>Sage</strong><span>#B2BFA1</span></div>
+          <div class="mb-accent" style="--accent: #ba795d"><span class="mb-accent__swatch" aria-hidden="true"></span><strong>Terracotta</strong><span>#BA795D</span></div>
+          <div class="mb-accent" style="--accent: #3b553d"><span class="mb-accent__swatch" aria-hidden="true"></span><strong>Forest</strong><span>#3B553D</span></div>
+          <div class="mb-accent" style="--accent: #fcc2b4"><span class="mb-accent__swatch" aria-hidden="true"></span><strong>Blush</strong><span>#FCC2B4</span></div>
+          <div class="mb-accent" style="--accent: #4e597f"><span class="mb-accent__swatch" aria-hidden="true"></span><strong>Indigo</strong><span>#4E597F</span></div>
+        </div>
+        <p class="mb-note"><strong>Accessibility:</strong> terracotta is for large shapes, not small navy text (4.26:1). Forest and indigo take museum-cream text at 7.43:1 and 6.20:1. These accents are exploratory and do not replace the core palette.</p>
+      </div>
+    </section>
+
+    <section class="od-section" aria-labelledby="type-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">04 · Typography</p>
+          <h2 id="type-title">Editorial voice, interface clarity</h2>
+        </div>
+        <div class="mb-type">
+          <div class="mb-type__display">
+            <p>The story behind the story.</p>
+            <p><strong>Source Serif 4</strong> · editorial headlines, quotations, and story titles.</p>
+          </div>
+          <div class="mb-type__interface">
+            <p class="mb-type__sample">Find a person, place, or memory.</p>
+            <p><strong>Manrope</strong> · clear navigation, body copy, controls, and metadata. Inter is the alternate.</p>
+            <div class="mb-type__scale" aria-label="Type scale">
+              <div><strong>Display</strong><span>40–76 / scalable</span></div>
+              <div><strong>Page heading</strong><span>36 / 1.12</span></div>
+              <div><strong>Section heading</strong><span>28 / 1.12</span></div>
+              <div><strong>Body</strong><span>18 / 1.6</span></div>
+              <div><strong>Interface small</strong><span>16 / 1.5 minimum</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="od-section" aria-labelledby="imagery-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">05 · Image and object language</p>
+          <h2 id="imagery-title">Real materials, respectfully framed</h2>
+          <p>These are layout placeholders, not stand-in family history. Production screens should use approved photographs, documents, recordings, and maps with attribution.</p>
+        </div>
+        <div class="mb-artifacts">
+          <figure class="mb-artifact">
+            <svg viewBox="0 0 400 300" role="img" aria-labelledby="portrait-title">
+              <title id="portrait-title">Portrait placeholder for an approved family photograph</title>
+              <rect width="400" height="300" fill="#D1C3B4"/>
+              <rect x="46" y="24" width="308" height="252" rx="4" fill="#F7F3EA"/>
+              <circle cx="200" cy="117" r="48" fill="#14283F" fill-opacity=".78"/>
+              <path d="M108 244c8-67 43-96 92-96s84 29 92 96" fill="#14283F" fill-opacity=".78"/>
+              <rect x="66" y="42" width="268" height="202" fill="none" stroke="#E5C16B" stroke-width="2"/>
+            </svg>
+            <figcaption><strong>Portraits</strong><span>Name, date, source, and consent travel with the image.</span></figcaption>
+          </figure>
+          <figure class="mb-artifact">
+            <svg viewBox="0 0 400 300" role="img" aria-labelledby="document-title">
+              <title id="document-title">Letter placeholder with a gold archival detail</title>
+              <rect width="400" height="300" fill="#F7F3EA"/>
+              <g transform="translate(80 28) rotate(4 120 150)">
+                <rect width="240" height="260" rx="3" fill="#FFFFFF" stroke="#D1C3B4"/>
+                <path d="M30 50h176M30 76h164M30 102h176M30 128h150M30 154h170M30 180h110" stroke="#14283F" stroke-opacity=".48" stroke-width="5" stroke-linecap="round"/>
+                <path d="M30 214h98" stroke="#315DB0" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <circle cx="315" cy="62" r="25" fill="#E5C16B"/>
+            </svg>
+            <figcaption><strong>Documents</strong><span>Preserve the original; transcribe without replacing it.</span></figcaption>
+          </figure>
+          <figure class="mb-artifact">
+            <svg viewBox="0 0 400 300" role="img" aria-labelledby="atlas-title">
+              <title id="atlas-title">Abstract atlas showing a family migration route</title>
+              <rect width="400" height="300" fill="#14283F"/>
+              <g fill="none" stroke="#D1C3B4" stroke-opacity=".25">
+                <path d="M0 65h400M0 130h400M0 195h400M0 260h400"/>
+                <path d="M65 0v300M130 0v300M195 0v300M260 0v300M325 0v300"/>
+              </g>
+              <path d="M50 228C113 195 108 93 188 116s95-77 166-96" fill="none" stroke="#E5C16B" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 13"/>
+              <g fill="#F7F3EA">
+                <circle cx="50" cy="228" r="10"/>
+                <circle cx="188" cy="116" r="10"/>
+                <circle cx="354" cy="20" r="10"/>
+              </g>
+              <path d="m182 116 6-16 6 16-6 16z" fill="#315DB0"/>
+            </svg>
+            <figcaption><strong>Places and paths</strong><span>Show uncertainty and alternatives without implying false precision.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="od-section" aria-labelledby="voice-title">
+      <div class="od-shell">
+        <div class="mb-manifesto">
+          <blockquote id="voice-title">“Every fact keeps its source. Every memory keeps <span>its teller.</span>”</blockquote>
+          <div class="mb-manifesto__notes">
+            <p>The interface should feel welcoming without becoming casual about evidence.</p>
+            <p>Use warm, plain language. Explain what is known, what is remembered, and what still needs review.</p>
+            <p>Corrections remain visible. Disagreement is part of the archive, not a failure state.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="od-section" aria-labelledby="access-title">
+      <div class="od-shell">
+        <div class="od-section__header">
+          <p class="od-eyebrow">06 · Accessibility is part of the aesthetic</p>
+          <h2 id="access-title">Made for every generation</h2>
+        </div>
+        <ul class="mb-proof">
+          <li><strong>48+</strong><span>Minimum touch-target size in points/dp; primary actions are 56–64.</span></li>
+          <li><strong>18</strong><span>Default body size, scalable with system settings.</span></li>
+          <li><strong>7:1</strong><span>Body-text contrast goal where practical; WCAG AA is the floor.</span></li>
+          <li><strong>2×</strong><span>Every status gets a label or shape cue in addition to color.</span></li>
+        </ul>
+        <p class="mb-note"><strong>Interaction posture:</strong> labeled navigation, visible back/home controls, explicit save/edit actions, zoom buttons, logical focus order, and no gesture-only actions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="od-footer">
+    <div class="od-shell od-cluster" style="justify-content: space-between">
+      <p>Our Dor · Mood board · Initial direction</p>
+      <p><a href="index.html">Explore the design foundation →</a></p>
+    </div>
+  </footer>
+</body>
+</html>

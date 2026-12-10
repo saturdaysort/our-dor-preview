@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#F7F3EA"/>
+  <rect x="40" y="40" width="432" height="432" rx="88" fill="none" stroke="#315DB0" stroke-width="12"/>
+  <text x="256" y="272" fill="#315DB0" font-family="Arial Hebrew, SF Hebrew, Georgia, serif" font-size="184" font-weight="700" text-anchor="middle" dominant-baseline="middle" direction="ltr" unicode-bidi="bidi-override">רוד</text>
+</svg>
